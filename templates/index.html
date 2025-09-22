@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <title>タスク管理アプリ</title>
+    <style>
+        body { font-family: sans-serif; margin: 20px; }
+        table { border-collapse: collapse; width: 100%; margin-top: 20px; }
+        th, td { border: 1px solid #ccc; padding: 8px; text-align: center; }
+        th { background: #f0f0f0; cursor: pointer; }
+        form { margin-bottom: 20px; }
+    </style>
+</head>
+<body>
+    <h1>タスク管理</h1>
+
+    <form method="post" action="/add">
+        <input type="text" name="title" placeholder="タスク名" required>
+        <input type="date" name="deadline">
+        <select name="priority">
+            <option value="高">高</option>
+            <option value="中">中</option>
+            <option value="低">低</option>
+        </select>
+        <button type="submit">追加</button>
+    </form>
+
+    <table>
+        <thead>
+            <tr>
+                <th>タスク</th>
+                <th><a href="/?sort=deadline">期限</a></th>
+                <th><a href="/?sort=priority">優先度</a></th>
+                <th>操作</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for task in tasks %}
+            <tr>
+                <td>{{ task.title }}</td>
+                <td>{{ task.deadline if task.deadline else "-" }}</td>
+                <td>{{ task.priority }}</td>
+                <td><a href="/delete/{{ loop.index0 }}">削除</a></td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</body>
+</html>
